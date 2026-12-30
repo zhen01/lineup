@@ -1,6 +1,6 @@
 # Lineup | Instructions for game development agents
 
-Read this first, then README.md for shipped controls, DESIGN.md for art direction and CURRICULUM.md for teaching goals. Inspect the current branch before editing. The older design roadmap predates the 3D release. At v0.4, Three.js already renders Otter Bay with four views, a paddle-driven catch and seven seconds of steering. These instructions describe the next Free Surf milestone. Do not present planned features as shipped.
+Read [ROADMAP.md](ROADMAP.md) first for milestone scope, acceptance and dispatch order. Use README.md for shipped controls, DESIGN.md for art direction and CURRICULUM.md for teaching goals. Inspect the current branch before editing. Planning alone does not authorize a swarm. Once implementation is requested, A publishes the contract and seed fixture before B and C start parallel work. At v0.4, Three.js already renders Otter Bay with four views, a paddle-driven catch and seven seconds of steering. These instructions describe the next Free Surf milestone. Do not present planned features as shipped.
 
 ## The playable target
 
