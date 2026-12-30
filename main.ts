@@ -1,8 +1,11 @@
 import waves from './cove.mp3?inline'
-import Phaser from 'phaser'
+import * as THREE from 'three'
+import {createOcean,faceLift} from './ocean'
+import {createSky} from './sky'
+import {createOtter} from './otter'
 const $=(s:string)=>document.querySelector(s) as HTMLElement
 const mode=$('#mode') as HTMLSelectElement, guide=$('dialog') as HTMLDialogElement
-$('#guide').onclick=()=>guide.showModal()
+$('#guide').onclick=()=>{key=0;pressing=false;guide.showModal()}
 const {sin,cos,abs,exp,min,max}=Math, limit=(v:number)=>max(0,min(1,v))
 const seaSound=new Audio(waves)
 seaSound.loop=true
@@ -34,31 +37,77 @@ function reset(){
 }
 function next(){
  n++;d=!mode.selectedIndex?[1,-1,0,1,-1,1,0,-1,1,-1][n-1]:rnd()<.2?0:rnd()<.5?1:-1
- peak=.24+.52*rnd();crowd=!!d&&(mode.selectedIndex?rnd()<.18:n===5||n===9)
+ peak=.24+.52*rnd();if(!mode.selectedIndex&&n===1)peak=.32;crowd=!!d&&(mode.selectedIndex?rnd()<.18:n===5||n===9)
  goal=peak+d*.052;duration=mode.selectedIndex?4.5+rnd()*2:7
  stats();start()
 }
+// +Z points toward shore. Looking forward reverses screen X.
+let view=0, pinned=false, webgl=true, speed=0, pressing=false, glide=false, lift=0, drift=0
+const cameras=Array.from(document.querySelectorAll<HTMLButtonElement>('#views button:not(#auto)'))
+const facing=()=>view===1||view===3?-1:1
+let previousView:number|null=null
+function releaseLook(){
+ if(previousView===null)return
+ const old=previousView
+ previousView=null
+ setView(old)
+}
+function setView(id:number,manual=false){
+ if(manual)previousView=null
+ view=webgl?id:0
+ if(manual)pinned=true
+ $('#auto').setAttribute('aria-pressed',String(!pinned))
+ cameras.forEach((b,i)=>b.setAttribute('aria-pressed',String(view===i)))
+ if(stage==='read')readPrompt()
+}
+function readPrompt(){
+ const sign=facing()
+ const hint=view===1||view===3?'Hold Q or tap Back to see the incoming wave.':(!mode.selectedIndex&&n===1&&view===0&&webgl)?'Move to the white ring with ← →. Choose the longer slope.':'Choose the longer slope. Pass if it closes out or someone is riding.'
+ $('#tag').textContent=view===1||view===3?'Look back (3) to check the wave':'← → Line up   ·   A / D Choose a side'
+ panel('1  ·  Read the wave',hint,[['A · Left',()=>pick(-sign)],['Pass',()=>pick(0)],['Right · D',()=>pick(sign)]])
+}
 function start(){
- stage='read';to=x=.5;t=timer=at=choice=0;history=[x];$('#tag').textContent='Otter is waiting · Find the longer shoulder'
- panel('Which way will it peel?',!mode.selectedIndex?'Find the peak, then the longer slope. Pass if the whole crest lifts together or someone is already riding.':'Look for the open shoulder and check for other riders.',[['← Left',()=>pick(-1)],['Pass',()=>pick(0)],['Right →',()=>pick(1)]])
+ speed=drift=lift=0;pressing=glide=false
+ key=0;stage='read';to=x=.5;t=timer=at=choice=0;history=[x]
+ setView(pinned?view:0)
 }
 function pick(v:number){
  choice=v
+ previousView=null
  if(!v||!d||crowd){at=.84;finish();return}
- stage='paddle';$('#tag').textContent='Take off as the crest meets the dashed line'
- panel('Paddle toward the shoulder','Tap the water or use ← → to move. Press Space or tap Take off.',[['Take off ↑',take]])
- $('nav button').id='go'
+ history=[x];stage='paddle'
+ if(!pinned)setView(1)
+ key=0;to=x
+ panel('2  ·  Paddle toward shore','Hold ↑ or W. Wait for the tail to lift and the board to glide.',[['Hold ↑',()=>{}],['Pop up · Space',take]])
+ const stroke=$('nav button')
+ stroke.id='stroke'
+ stroke.onpointerdown=e=>{stroke.setPointerCapture(e.pointerId);pressing=true}
+ stroke.onlostpointercapture=stroke.onpointercancel=stroke.onpointerup=()=>{pressing=false}
+ $('nav button:last-child').id='go'
+ updateCue()
 }
 function take(){if(stage==='paddle'){at=max(.001,t);finish()}}
 function finish(){
  const off=abs(x-goal)
- points=!d||crowd?(!choice?100:0):choice===d?40+(off<=.073?30:0)+(at>=.78&&at<=.94?30:0):0
- why=crowd?'Someone is already riding. Leave the line clear.':!d?'The whole crest breaks together. There’s no open shoulder.':(d>0?'Screen right is the longer shoulder, a left for the rider. ':'Screen left is the longer shoulder, a right for the rider. ')+(!choice||choice!==d?'Look for the longer slope away from the peak.':(off>.073?((x-goal)*d>0?'Too far out on the shoulder. Move closer to the peak. ':'Too deep. Move toward the open shoulder. '):'')+(at<.78?'Too early. Wait for the crest.':at>.94?'Too late. The wave has broken.':off<=.073?'Great position and timing!':''))
+ points=!d||crowd?(!choice?100:0):choice===d?40+(off<=.073?30:0)+(glide&&at<1?30:0):0
+ why=crowd?'Someone is already riding. Leave the line clear.':!d?'The whole crest breaks together. There’s no open shoulder.':
+ !choice||choice!==d?'Follow the longer, gentler slope away from the peak.':
+ off>.073?((x-goal)*d>0?'Too far out on the shoulder. Move closer to the peak.':'Too deep. Move toward the open shoulder.'):
+ at>=1&&glide?'You caught the wave but stayed prone. Press Space as the board glides.':
+ speed<.52&&!glide?'Not enough paddle speed. Hold ↑ until the board starts gliding.':
+ !glide?(at>.9?'The crest passed under you. Build speed earlier.':'Too early. Wait for the tail to rise and the board to accelerate.'):'You matched the wave and stood as the board started gliding.'
+ pressing=false;key=0;releaseLook()
  score+=points;stats()
+ if(points===100&&choice){
+  stage='ride';timer=0;to=x
+  if(!pinned)setView(1)
+  panel('You’re up!','Steer with ← → to stay on the shoulder.',[['Finish ride',result]])
+  return
+ }
  replay()
 }
 function replay(){
- stage='replay';timer=0;t=0;$('#tag').textContent='Replay · '+(!d?'Closeout':crowd?'Priority':'You in orange · Guide in white')
+ stage='replay';if(!pinned)setView(0);timer=0;t=0;$('#tag').textContent='Replay · '+(!d?'Closeout':crowd?'Priority':'Orange board · White target')
  panel('+'+points+'  '+(points===100?choice?'Caught it!':'Good call!':'Watch the wave again'),why,[['Skip replay',result]])
 }
 function result(){
@@ -73,20 +122,76 @@ function advance(){
  panel('Ten waves · '+score+' / 1000','Retries replace the previous score. '+(mode.selectedIndex?'Academy highlights the takeoff zone.':'Try Free Surf without the target zone.'),[['Play again',reset]])
 }
 mode.onchange=reset
-window.onkeydown=e=>{if(guide.open||e.target===mode)return
- if(e.target===toggle)return; if(stage==='paddle'){if(e.code==='Space'){e.preventDefault();take()}else if(e.key.startsWith('Arrow'))key=e.key==='ArrowLeft'?-1:1}}
-window.onkeyup=window.onblur=()=>{key=0}
+const movable=()=>['read','paddle','ride'].includes(stage)
+window.onkeydown=e=>{
+ if(guide.open||e.target===mode)return
+ if(e.code==='KeyQ'&&movable()){
+  if(!e.repeat){previousView=view;setView(2)}
+  return
+ }
+ if(['Digit1','Digit2','Digit3','Digit4'].includes(e.code)){setView(Number(e.code.slice(-1))-1,true);return}
+ if(stage==='paddle'&&['ArrowUp','KeyW'].includes(e.code)){e.preventDefault();pressing=true;return}
+ if(movable()&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();key=e.key==='ArrowLeft'?-1:1;return
+ }
+ if(e.repeat)return
+ if(stage==='read'&&['KeyA','KeyD','KeyP'].includes(e.code))pick(facing()*(e.code==='KeyA'?-1:e.code==='KeyD'?1:0))
+ if(e.code==='Space'&&stage==='paddle'){e.preventDefault();take()}
+}
+mode.addEventListener('change',()=>mode.blur())
+window.onkeyup=e=>{if(e.code==='KeyQ')releaseLook();else if(['ArrowUp','KeyW'].includes(e.code))pressing=false;else if(e.key.startsWith('Arrow'))key=0}
+window.onblur=()=>{releaseLook();key=0;pressing=false}
+cameras.forEach((b,i)=>b.onclick=()=>setView(i,true))
+$('#auto').onclick=()=>{previousView=null;pinned=false;setView(stage==='paddle'||stage==='ride'?1:0)}
+function updateCue(){
+ const offset=(goal-x)*facing()
+ const msg=glide?'Gliding!  ·  Pop up now':abs(offset)>.073&&!mode.selectedIndex?(offset>0?'Move right →':'← Move left'):
+ speed<.52?'Hold ↑ to build speed':lift>.12?'Tail rising · Keep paddling':'Keep paddling · Watch the nose'
+ $('#tag').textContent=msg
+ $('#go').classList.toggle('ready',glide)
+ $('#stroke').classList.toggle('active',pressing)
+ $('#title').textContent=glide?'3  ·  Pop up':'2  ·  Paddle toward shore'
+ $('#info').textContent=glide?'The wave is carrying you. Press Space to stand.':'Hold ↑ or W. Wait for the tail to lift and the board to glide.'
+}
 reset()
-let clock=0
+let clock=0,steer=0
 function tick(dt:number){
  clock+=dt
- if(stage==='paddle'){
- t+=dt/duration;if(key)to=limit(x+key*.05)
- x+=Math.sign(to-x)*min(abs(to-x),dt*.31);history.push(x)
- if(t>=1){at=1;finish()}
- }else if(stage==='replay'){
- timer+=dt;t=min(1.24,timer*.46);if(timer>3.1)result()
+ if(movable()){
+  if(key)to=limit(x+key*facing()*.06)
+  steer+=(Math.sign(to-x)-steer)*min(1,dt*8)
+  x+=Math.sign(to-x)*min(abs(to-x),dt*(stage==='ride'?.102:.25))
+  if(key)to=x
  }
+ if(stage==='paddle'){
+  speed+=((pressing?1:0)-speed)*(1-exp(-dt*(pressing?1.15:1.55)))
+  drift+=dt*(glide?1.18:speed*.47)
+  t+=dt*(1.19-.29*speed)/duration
+  history.push(x)
+  // Horizontal speed and the local face determine when the wave takes over.
+  lift=faceLift(x,t,peak,d)
+  if(abs(x-goal)>.073)glide=false
+  if(!glide&&speed>=.52&&lift>.39&&abs(x-goal)<=.073&&choice===d)glide=true
+  updateCue()
+  if(t>=1){at=1;finish()}
+ }else if(stage==='ride'){
+  timer+=dt;t=at+(.99-at)*timer/7
+  drift+=dt*1.18
+  const distance=(x-peak)*d
+  const correction=distance>.29?-d:d
+  $('#tag').textContent=distance>.29?'Flat water · Turn back '+(correction*facing()>0?'→':'←'):
+   distance>.14?'On the shoulder · Hold your line':(d*facing()>0?'Steer right →':'← Steer left')+'  ·  Follow the shoulder'
+  if(timer>1.4&&(distance<-.04||distance>.42)){
+   why=distance<0?'The foam caught up. Turn toward the longer slope sooner.':'You outran the wave. Turn back toward the peak before the face flattens.'
+   result();return
+  }
+  if(abs(to-x)<.001&&!key)to=x=limit(x+d*.012*dt)
+  if(timer>=7)result()
+ }else if(stage==='replay'){
+  timer+=dt;t=min(1.24,timer*.46);if(timer>3.1)result()
+ }
+ $('#meter').hidden=stage!=='paddle'
+ $('#meter i').style.left=(glide?100:speed*100)+'%'
  ;($('progress') as HTMLProgressElement).value=limit(t)
 }
 function draw(c:CanvasRenderingContext2D,w:number){
@@ -175,16 +280,102 @@ function draw(c:CanvasRenderingContext2D,w:number){
  let z=i/100,px=k?history[Math.floor(limit(z/at)*(history.length-1))]:.5+(goal-.5)*limit(z*2)
  c.lineTo(px*w,420-z*70)}
  c.strokeStyle=k?'#ff592b':foam;c.lineWidth=4;c.stroke()}}
- let ride=showing&&points===100&&!!choice&&t>=at
- if(ride)u+=d*(t-at)*.34
+ let ride=stage==='ride'||showing&&points===100&&!!choice&&t>=at
+ if(ride&&showing)u+=d*(t-at)*.34
  surfer(u,ride?crest(u*w)+30:(stage==='read'?392:350)+sin(clock*2)*3,'#ff532b',ride)
  if(stage==='paddle'&&abs(to-x)>.01)oval(to*w,350,5,5,foam)
 }
-const sea=$('#sea')
-new Phaser.Game({type:Phaser.CANVAS,parent:sea,width:sea.clientWidth,height:sea.clientHeight,scale:{mode:Phaser.Scale.RESIZE},audio:{noAudio:true},scene:{
- create(this:Phaser.Scene){
- const ctx=(this.game.renderer as Phaser.Renderer.Canvas.CanvasRenderer).gameContext
- this.input.on('pointerdown',(p:Phaser.Input.Pointer)=>{if(stage==='paddle')to=limit(p.x/this.scale.width)})
- this.events.on('render',()=>{ctx.save();ctx.setTransform(1,0,0,this.scale.height/500,0,0);draw(ctx,this.scale.width);ctx.restore()})
- },update(_time:number,delta:number){if(!guide.open)tick(min(.05,delta/1000))}
-}})
+const sea=$('#sea'),canvas=document.createElement('canvas')
+sea.append(canvas)
+const world=(u:number)=>(u-.5)*16
+let center=.5,span=1
+function move(e:PointerEvent){
+ if(!movable()||guide.open)return
+ const box=canvas.getBoundingClientRect()
+ to=limit((view===0?center:x)+facing()*((e.clientX-box.left)/box.width-.5)*(view===0?span:.54))
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);move(e)}
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))move(e)}
+function setup(){
+ const context=canvas.getContext('webgl2',{antialias:true})
+ if(!context){
+  webgl=false;$('#views').hidden=true
+  const ctx=canvas.getContext('2d')!
+  return ()=>{
+   const w=sea.clientWidth,h=sea.clientHeight
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+   ctx.setTransform(1,0,0,h/500,0,0);draw(ctx,w)
+  }
+ }
+ const renderer=new THREE.WebGLRenderer({canvas,context})
+ renderer.setPixelRatio(min(devicePixelRatio,1.6))
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(50,1,.1,300)
+ const light=new THREE.DirectionalLight(0xffefcc,2.1)
+ light.position.set(-5,9,6)
+ scene.add(light,new THREE.HemisphereLight(0xfff7ec,0x8ecbd1,1.85))
+ const sky=createSky(scene),ocean=createOcean(scene),otter=createOtter(scene)
+ const friend=new THREE.Group()
+ scene.add(friend)
+ const rider=createOtter(friend,0xffcc46)
+ const ring=new THREE.Mesh(new THREE.RingGeometry(1.08,1.17,80),new THREE.MeshBasicMaterial({color:0xfffee2,side:THREE.DoubleSide,depthTest:false,transparent:true,opacity:.85}))
+ ring.rotation.x=-Math.PI/2
+ scene.add(ring)
+ const marker=$('#marker')
+ let w=0,h=0
+ return ()=>{
+  if(w!==sea.clientWidth||h!==sea.clientHeight){
+   w=sea.clientWidth;h=sea.clientHeight;renderer.setSize(w,h,false)
+   camera.aspect=w/h;camera.updateProjectionMatrix()
+  }
+  const replaying=['replay','result','end'].includes(stage)
+  const riding=stage==='ride'||(replaying&&points===100&&!!choice&&t>=at)
+  let u=replaying?history[Math.floor(limit(t/at)*(history.length-1))]:x
+  if(replaying&&riding)u+=d*(t-at)*.34
+  const mobile=limit((1.35-camera.aspect)*1.3)
+  center=.5+(u-.5)*(.16+.63*mobile)
+  const cx=world(center)
+  camera.position.set(cx,5+mobile*1.2,13+mobile*3)
+  camera.lookAt(cx,1+mobile*.4,-5)
+  camera.fov=view===0?50:view===2?86:78
+  camera.updateProjectionMatrix()
+  sky(clock)
+  const z=replaying?0:drift
+  const sample=ocean({clock,t,d,peak,crowd,offset:z})
+  const px=world(u),py=sample(px,z)+.095
+  const pitch=max(-.12,min(.39,Math.atan2(sample(px,z-.65)-sample(px,z+.65),2.5)))
+  const yaw=riding?d*.64+steer*.38:steer*.18
+  const eye=py+(riding?.87+.61*limit((stage==='ride'?timer:t-at)*2.6):.87)+.024*sin(clock*5)
+  if(view===2){
+   camera.position.set(px,eye,z+.23)
+   camera.lookAt(px+mobile*(world(peak)-px)*.74,eye+1.55,z-6)
+  }else if(view===1||view===3){
+   const down=view===3?(riding?1.39:1.15):.26+pitch*.34+(riding?.11:0)
+   camera.position.set(px,eye+(view===3?.42:0),z-.13)
+   camera.lookAt(px+sin(yaw)*cos(down),camera.position.y-sin(down),z-.13+cos(yaw)*cos(down))
+  }
+  camera.updateMatrixWorld()
+  const projected=new THREE.Vector3(cx+1,py,0).project(camera)
+  span=2/projected.x/16
+  otter(px,py,z,clock,riding?yaw:replaying?0:steer,riding,view!==0,pressing,pitch)
+  friend.visible=crowd
+  if(crowd){
+   const fx=world(peak+d*(.085+t*.15)),fz=-5.6+7*t
+   rider(fx,sample(fx,fz),fz,clock,d,true)
+  }
+  ring.visible=view===0&&!!d&&!crowd&&(replaying||(!mode.selectedIndex&&(stage==='paddle'||stage==='read'&&n===1)))
+  ring.position.set(world(goal),sample(world(goal),z)+.06,z)
+  marker.textContent=stage==='read'&&!mode.selectedIndex?(crowd?'Rider · Pass':d?'Peak ▾':'Closeout · Pass'):''
+  const pos=new THREE.Vector3(world(peak),sample(world(peak),-6)+.24,-6).project(camera)
+  marker.hidden=view===1||view===3||abs(pos.x)>.88||pos.y>.6
+  marker.style.left=50+pos.x*50+'%'
+  marker.style.top=50-pos.y*50+'%'
+  renderer.render(scene,camera)
+ }
+}
+const render=setup()
+let last=performance.now()
+function frame(now:number){
+ if(!guide.open&&!document.hidden){tick(min(.15,(now-last)/1000));render()}
+ last=now;requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
