@@ -1,5 +1,7 @@
 # Lineup · Xiaoman’s Surf Journal
 
+[Surf school · Ten stages, board selection and practice notes](CURRICULUM.md)
+
 ## A minute in Otter Bay
 
 It’s dusk. Xiaoman, a little sea otter, is bobbing on an orange longboard. Stay a while and listen to the water. When a swell arrives, look for the shoulder, paddle into position and choose when to stand up. If a neighbor is already riding, let the wave go. Each replay should give you one thing to try on the next wave.
