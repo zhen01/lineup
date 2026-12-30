@@ -1,5 +1,7 @@
 # Lineup | Instructions for game development agents
 
+Before implementation, read [the source review](RESEARCH.md). A owns force and catch experiments, B owns camera and wave presentation, C owns the comparison matrix. Treat the linked source as evidence. Follow the reuse boundaries and report where measured results contradict a design choice.
+
 Read [ROADMAP.md](ROADMAP.md) first for milestone scope, acceptance and dispatch order. Use README.md for shipped controls, DESIGN.md for art direction and CURRICULUM.md for teaching goals. Inspect the current branch before editing. Planning alone does not authorize a swarm. Once implementation is requested, A publishes the contract and seed fixture before B and C start parallel work. At v0.4, Three.js already renders Otter Bay with four views, a paddle-driven catch and seven seconds of steering. These instructions describe the next Free Surf milestone. Do not present planned features as shipped.
 
 ## The playable target
