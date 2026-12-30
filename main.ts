@@ -12,9 +12,9 @@ toggle.onclick=async()=>{
  try{
  if(seaSound.paused)await seaSound.play()
  else seaSound.pause()
- toggle.textContent=seaSound.paused?'听海':'静音'
+ toggle.textContent=seaSound.paused?'Sound on':'Mute'
  toggle.setAttribute('aria-pressed',String(!seaSound.paused))
- }catch{toggle.textContent='重试听海'}
+ }catch{toggle.textContent='Retry audio'}
 }
 let n=0,score=0,best=0,d=1,peak=.35,goal=.4,crowd=false,seed=1,stage='',t=0,x=.5,to=.5,choice=0,at=0,timer=0,key=0,history:number[]=[],why='',points=0,duration=6
 function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
@@ -25,7 +25,7 @@ function panel(title:string,info:string,buttons:[string,()=>void][]){
 }
 function stats(){
  $('#num').textContent='WAVE '+String(n).padStart(2,'0')+(mode.selectedIndex===1?'':' / 10')
- $('#stats').textContent='得分 '+score+'  ·  '+(mode.selectedIndex===1?'自由练习':'最高 '+best+' / 1000')
+ $('#stats').textContent='Score '+score+'  ·  '+(mode.selectedIndex===1?'Free practice':'Best '+best+' / 1000')
 }
 function reset(){
  score=n=best=0;seed=mode.selectedIndex===2?Number(date.replaceAll('-','')):mode.selectedIndex?Date.now():412
@@ -39,38 +39,38 @@ function next(){
  stats();start()
 }
 function start(){
- stage='read';to=x=.5;t=timer=at=choice=0;history=[x];$('#tag').textContent='小满在等浪 · 看看哪边的浪肩更长'
- panel('这道浪，往哪边走？',!mode.selectedIndex?'先找最高点，再看长斜坡。整排抬高或有人在滑，就放过。':'判断开放的浪肩，同时留意其他冲浪者。',[['← 向左',()=>pick(-1)],['放过',()=>pick(0)],['向右 →',()=>pick(1)]])
+ stage='read';to=x=.5;t=timer=at=choice=0;history=[x];$('#tag').textContent='Otter is waiting · Find the longer shoulder'
+ panel('Which way will it peel?',!mode.selectedIndex?'Find the peak, then the longer slope. Pass if the whole crest lifts together or someone is already riding.':'Look for the open shoulder and check for other riders.',[['← Left',()=>pick(-1)],['Pass',()=>pick(0)],['Right →',()=>pick(1)]])
 }
 function pick(v:number){
  choice=v
  if(!v||!d||crowd){at=.84;finish();return}
- stage='paddle';$('#tag').textContent='点海面移动 · 浪脊靠近虚线时起乘'
- panel('划到浪峰旁，等待浪脊靠近','点击海面或按 ← → 横移。按空格或点起乘。',[['起乘 ↑',take]])
+ stage='paddle';$('#tag').textContent='Take off as the crest meets the dashed line'
+ panel('Paddle toward the shoulder','Tap the water or use ← → to move. Press Space or tap Take off.',[['Take off ↑',take]])
  $('nav button').id='go'
 }
 function take(){if(stage==='paddle'){at=max(.001,t);finish()}}
 function finish(){
  const off=abs(x-goal)
  points=!d||crowd?(!choice?100:0):choice===d?40+(off<=.073?30:0)+(at>=.78&&at<=.94?30:0):0
- why=crowd?'已有冲浪者在这条线上，留给他完整的浪面。':!d?'浪脊几乎同时破碎，留不出持续滑行的浪肩。':(d>0?'屏幕右侧是较长的浪肩（Left）。':'屏幕左侧是较长的浪肩（Right）。')+(!choice||choice!==d?'观察从浪峰逐渐降低的一侧。':(off>.073?((x-goal)*d>0?'离浪峰太远，往浪峰靠一点。':'位置太深，往开放浪肩移一点。'):'')+(at<.78?'起得太早，浪还没到。':at>.94?'起得太晚，浪已破碎。':off<=.073?'选位和时机都很好。':''))
+ why=crowd?'Someone is already riding. Leave the line clear.':!d?'The whole crest breaks together. There’s no open shoulder.':(d>0?'Screen right is the longer shoulder, a left for the rider. ':'Screen left is the longer shoulder, a right for the rider. ')+(!choice||choice!==d?'Look for the longer slope away from the peak.':(off>.073?((x-goal)*d>0?'Too far out on the shoulder. Move closer to the peak. ':'Too deep. Move toward the open shoulder. '):'')+(at<.78?'Too early. Wait for the crest.':at>.94?'Too late. The wave has broken.':off<=.073?'Great position and timing!':''))
  score+=points;stats()
  replay()
 }
 function replay(){
- stage='replay';timer=0;t=0;$('#tag').textContent='回放 · '+(!d?'关门浪 Closeout':crowd?'让浪 · Priority':'橙色为你，白色为示范')
- panel('+'+points+'  '+(points===100?choice?'抓到了！':'放得好！':'再看一遍浪形'),why,[['跳过回放',result]])
+ stage='replay';timer=0;t=0;$('#tag').textContent='Replay · '+(!d?'Closeout':crowd?'Priority':'You in orange · Guide in white')
+ panel('+'+points+'  '+(points===100?choice?'Caught it!':'Good call!':'Watch the wave again'),why,[['Skip replay',result]])
 }
 function result(){
  stage='result';t=1.24
- $('#tag').textContent=!d?'Closeout':crowd?'Priority':d===1?'Left · 画面向右':'Right · 画面向左'
- panel('+'+points+'  '+(points===100?choice?'抓到了！':'放得好！':'教练复盘'),why,[[n===10&&mode.selectedIndex!==1?'查看成绩':'下一道浪 →',advance],['回放',replay],['重试',()=>{score-=points;stats();start()}]])
+ $('#tag').textContent=!d?'Closeout':crowd?'Priority':d===1?'Left · Screen right':'Right · Screen left'
+ panel('+'+points+'  '+(points===100?choice?'Caught it!':'Good call!':'Coach notes'),why,[[n===10&&mode.selectedIndex!==1?'Results':'Next wave →',advance],['Replay',replay],['Retry',()=>{score-=points;stats();start()}]])
 }
 function advance(){
  if(n!==10||mode.selectedIndex===1){next();return}
  stage='end';best=max(score,best);stats()
  try{localStorage.setItem('lineup'+mode.selectedIndex+(mode.selectedIndex===2?date:''),String(best))}catch{}
- panel('十浪完成 · '+score+' / 1000','本轮允许重试。'+(mode.selectedIndex?'回学院可查看起乘区域。':'试试自由冲浪，关闭辅助区后再读一次浪。'),[['再来一组',reset]])
+ panel('Ten waves · '+score+' / 1000','Retries replace the previous score. '+(mode.selectedIndex?'Academy highlights the takeoff zone.':'Try Free Surf without the target zone.'),[['Play again',reset]])
 }
 mode.onchange=reset
 window.onkeydown=e=>{if(guide.open||e.target===mode)return

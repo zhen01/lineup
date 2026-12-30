@@ -1,14 +1,14 @@
-# Lineup · Xiaoman’s Surf Journal
+# Lineup · Otter’s Surf Journal
 
 [Surf school · Ten stages, board selection and practice notes](CURRICULUM.md)
 
 ## A minute in Otter Bay
 
-It’s dusk. Xiaoman, a little sea otter, is bobbing on an orange longboard. Stay a while and listen to the water. When a swell arrives, look for the shoulder, paddle into position and choose when to stand up. If a neighbor is already riding, let the wave go. Each replay should give you one thing to try on the next wave.
+It’s dusk. Otter, a little sea otter, is bobbing on an orange longboard. Stay a while and listen to the water. When a swell arrives, look for the shoulder, paddle into position and choose when to stand up. If a neighbor is already riding, let the wave go. Each replay should give you one thing to try on the next wave.
 
 ## Art and sound
 
-Give the cove the warmth of a picture book. Xiaoman has round ears, cream cheeks and a coral board. Layer green islands and a lighthouse in the distance. Keep the crest clear of scenery. Even on a phone, players should be able to distinguish Xiaoman, the peak and another rider at a glance.
+Give the cove the warmth of a picture book. Otter has round ears, cream cheeks and a coral board. Layer green islands and a lighthouse in the distance. Keep the crest clear of scenery. Even on a phone, players should be able to distinguish Otter, the peak and another rider at a glance.
 
 Use blinking and gentle bobbing for the wait, then small paddle strokes for movement. Let players turn on a quiet loop of waves washing ashore. Every decision must be possible with sound off. Skip failure buzzers, countdown alarms and penalties for missing a day. Future layers could include paddle splashes and evening insects, each with its own volume control.
 
@@ -33,7 +33,7 @@ Reading for designers and players — [How to Read Waves](https://tutorials.bare
 | Version | Focus | Scope |
 | --- | --- | --- |
 | 0.1 · Shipped | First waves | Academy, free surf, ten daily waves, paddling, takeoff and path replay. |
-| 0.2 · Shipped | Welcome to Otter Bay | Introduce Xiaoman, layered island scenery, optional surf sounds and guided practice. Keep all three modes and offline play. |
+| 0.2 · Shipped | Welcome to Otter Bay | Introduce Otter, layered island scenery, optional surf sounds and guided practice. Keep all three modes and offline play. |
 | 0.3 · Planned | Wave field guide | Collect illustrated cards for newly recognized waves. Mix mirrored scenes and different slopes. Test unfamiliar waves the next day and separate first attempts from retries. |
 | 0.4 · Planned | Riding the face | Choose high or low lines, cross slower sections and review speed changes. Start with two comparable routes on one wave. |
 | 0.5 · Planned | Meet the neighbors | Add paddle-out paths, turn-taking and safe exits. Have a surf instructor review the rules before scoring them. |

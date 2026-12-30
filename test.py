@@ -6,7 +6,7 @@ with sync_playwright() as p:
  a.on('pageerror',lambda e:print(str(e)[:200]))
  a.goto(Path('docs/index.html').resolve().as_uri())
  a.wait_for_timeout(500)
- a.locator('#sound').click();a.get_by_text('静音',exact=True).wait_for(timeout=3500);a.locator('#sound').click()
+ a.locator('#sound').click();a.get_by_text('Mute',exact=True).wait_for(timeout=3500);a.locator('#sound').click()
  a.locator('nav button').last.click(timeout=2000)
  a.wait_for_timeout(200)
  a.keyboard.press('Space')

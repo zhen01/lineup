@@ -1,8 +1,8 @@
-# Lineup · 海獭湾 v0.2
+# Lineup · Otter Bay v0.2
 
 [Surf school · Ten stages, board selection and practice notes](CURRICULUM.md)
 
-[Design outline and roadmap](DESIGN.md) · A sea otter named Xiaoman, an orange longboard and a quiet cove. Tap 听海 to start the optional original Sound-generated shore ambience. Tap 静音 for silence.
+[Design outline and roadmap](DESIGN.md) · A sea otter named Otter, an orange longboard and a quiet cove. Tap Sound on to start the optional original Sound-generated shore ambience. Tap Mute for silence.
 
 Open docs/index.html offline. For Pages use main and /docs where available.
 
