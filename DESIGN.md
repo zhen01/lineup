@@ -28,16 +28,11 @@ Real waves also depend on the seabed, currents, wind and board choice. A single 
 
 Reading for designers and players — [How to Read Waves](https://tutorials.barefootsurftravel.com/articles/how-to-read-waves/) and [Positioning for Waves](https://tutorials.barefootsurftravel.com/articles/positioning-for-waves/).
 
-## Release plan
+## Development direction
 
-| Version | Focus | Scope |
-| --- | --- | --- |
-| 0.1 · Shipped | First waves | Academy, free surf, ten daily waves, paddling, takeoff and path replay. |
-| 0.2 · Shipped | Welcome to Otter Bay | Introduce Otter, layered island scenery, optional surf sounds and guided practice. Keep all three modes and offline play. |
-| 0.3 · Planned | Wave field guide | Collect illustrated cards for newly recognized waves. Mix mirrored scenes and different slopes. Test unfamiliar waves the next day and separate first attempts from retries. |
-| 0.4 · Planned | Riding the face | Choose high or low lines, cross slower sections and review speed changes. Start with two comparable routes on one wave. |
-| 0.5 · Planned | Meet the neighbors | Add paddle-out paths, turn-taking and safe exits. Have a surf instructor review the rules before scoring them. |
-| 1.0 · Planned | Island journal | Explore new islands, try different boards and predict what happens in licensed surf footage. Add independent scenes and preserve existing saves. |
+[ROADMAP.md](ROADMAP.md) is the single source for priorities, scope and milestone acceptance. The v0.4 build has Three.js cameras, a paddle-driven catch and a timed steering phase. Its next proposed milestone is continuous Free Surf on one mirrored wave.
+
+Free Surf should let players wait, paddle, stand, carve and return to the lineup without a score screen. Academy keeps the guided practice described above. Daily keeps its ten seeded waves. The field guide, neighbors and island journal remain in the roadmap.
 
 ## Release checklist
 
