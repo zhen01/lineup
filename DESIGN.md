@@ -1,29 +1,42 @@
-# Lineup · 海獭小满的冲浪手记
-## 一分钟的体验
-傍晚的小岛上，小满抱着橘色长板，等一条合适的浪。你可以先听一会儿海。浪肩出现后，选方向、划到起乘区、等浪来。也可以把这条浪留给已经在滑行的朋友。回放后只带走一个观察，下次马上能试。
+# Lineup · Xiaoman’s Surf Journal
 
-## 美术与声音
-原创绘本小岛，圆耳、奶油色脸颊、珊瑚色长板。远处是层叠绿岛和灯塔，近处的浪脊保持干净。用眨眼、漂浮和划动表达等待与出发。角色、浪峰和其他冲浪者必须能在手机上分别辨认。
-海声由玩家主动开启，低音量、柔和循环。保持安静也能完成所有判断。不要失败蜂鸣、倒计时催促、连续签到惩罚。以后可加入划水声和入夜虫鸣，分别调音量。
+## A minute in Otter Bay
 
-## 教学与验收
-|观察|游戏决定|反馈与测试|
-|---|---|---|
-|浪峰一侧逐渐降低|选屏幕左右|镜像重玩，能区分岸上方向和骑乘者的 Left / Right|
-|整排同时变陡|放过|回放观察整排碎浪，得满分|
-|有人已经在滑|让浪|获得与抓浪相同的奖励，不能靠抢浪刷分|
-|靠近浪峰、稍偏开放一侧|横向划水|对比路线，区分太深和太远|
-|浪脊接近板尾|选择起乘时刻|同浪重试，分开解释过早和过晚|
+It’s dusk. Xiaoman, a little sea otter, is bobbing on an orange longboard. Stay a while and listen to the water. When a swell arrives, look for the shoulder, paddle into position and choose when to stand up. If a neighbor is already riding, let the wave go. Each replay should give you one thing to try on the next wave.
 
-现实中的破浪还受海底、流、风和板型影响。这里的单峰、固定窗口与虚线是教学抽象。不能用分数衡量下海能力。每个新课题先记录出处，再写可观察线索、反例和测试场景。参考 [读浪](https://tutorials.barefootsurftravel.com/articles/how-to-read-waves/) 与 [选位](https://tutorials.barefootsurftravel.com/articles/positioning-for-waves/)。
+## Art and sound
 
-## 版本路线
-- v0.1 基线。学院、自由、每日十浪，移动、起乘和路线回放。
-- v0.2 小满登岛。原创角色、海岛景深、环境声开关、分步教学。保留三模式和离线包。
-- v0.3 浪的图鉴。把首次认出的浪存成手绘卡。镜像与不同坡度混练，隔天用未见过的浪测迁移，区分首次判断和重试。
-- v0.4 走线。让玩家在浪面选择高低线，通过慢段，回看速度变化。先做两条路线可比较的单浪，再扩充浪型。
-- v0.5 邻居来访。加入回划路径、等候顺序和安全退出场景。先让教练核对规则再做评分。
-- v1.0 岛屿日记。开放新岛、板型和经授权的真实视频暂停预测。新增内容按独立场景追加，保留旧存档。
+Give the cove the warmth of a picture book. Xiaoman has round ears, cream cheeks and a coral board. Layer green islands and a lighthouse in the distance. Keep the crest clear of scenery. Even on a phone, players should be able to distinguish Xiaoman, the peak and another rider at a glance.
 
-## 每次发版
-同步 README 和本文件，重建离线页。验证触屏、键盘、静音、手册暂停、重试不叠分、十浪结算。没有完成的功能留在路线里。
+Use blinking and gentle bobbing for the wait, then small paddle strokes for movement. Let players turn on a quiet loop of waves washing ashore. Every decision must be possible with sound off. Skip failure buzzers, countdown alarms and penalties for missing a day. Future layers could include paddle splashes and evening insects, each with its own volume control.
+
+## What a wave teaches
+
+| What you see | What you do | How to check the lesson |
+| --- | --- | --- |
+| The crest slopes away gradually on one side | Choose a direction on screen | Mirror the scene. Can you still name the rider’s left or right from shore? |
+| A whole section steepens at once | Pass on the closeout | Replay the line breaking together. Passing earns full credit. |
+| Another surfer is already riding the line | Yield | Award as much as a successful ride. Never reward dropping in. |
+| The peak and an open shoulder | Paddle just toward the open side of the peak | Compare paths. Were you too deep or too far out on the shoulder? |
+| The crest approaches the board | Time the takeoff | Retry the same wave. Explain early and late attempts separately. |
+
+From shore, a rider’s right appears on screen left. Keep controls in screen coordinates and name the rider’s direction in the replay.
+
+Real waves also depend on the seabed, currents, wind and board choice. A single peak, a fixed timing window and a dashed guide are teaching aids. A score cannot establish ocean readiness. For each new lesson, record a source, a visible cue, a counterexample and a test scene.
+
+Reading for designers and players — [How to Read Waves](https://tutorials.barefootsurftravel.com/articles/how-to-read-waves/) and [Positioning for Waves](https://tutorials.barefootsurftravel.com/articles/positioning-for-waves/).
+
+## Release plan
+
+| Version | Focus | Scope |
+| --- | --- | --- |
+| 0.1 · Shipped | First waves | Academy, free surf, ten daily waves, paddling, takeoff and path replay. |
+| 0.2 · Shipped | Welcome to Otter Bay | Introduce Xiaoman, layered island scenery, optional surf sounds and guided practice. Keep all three modes and offline play. |
+| 0.3 · Planned | Wave field guide | Collect illustrated cards for newly recognized waves. Mix mirrored scenes and different slopes. Test unfamiliar waves the next day and separate first attempts from retries. |
+| 0.4 · Planned | Riding the face | Choose high or low lines, cross slower sections and review speed changes. Start with two comparable routes on one wave. |
+| 0.5 · Planned | Meet the neighbors | Add paddle-out paths, turn-taking and safe exits. Have a surf instructor review the rules before scoring them. |
+| 1.0 · Planned | Island journal | Explore new islands, try different boards and predict what happens in licensed surf footage. Add independent scenes and preserve existing saves. |
+
+## Release checklist
+
+Update the README and this outline. Rebuild the offline page. Check touch and keyboard input, muted play, pausing in the handbook, score replacement on retries and the ten-wave summary. Keep unfinished features in the roadmap.
