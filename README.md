@@ -1,5 +1,7 @@
 # Lineup · Otter Bay v0.4
 
+[Technical research · Board physics, chase camera and breaking waves](RESEARCH.md)
+
 [Surf school · Ten stages, board selection and practice notes](CURRICULUM.md)
 
 [Development roadmap](ROADMAP.md) · [Agent instructions](AGENTS.md) · [Game design](DESIGN.md) · A sea otter named Otter, an orange longboard and a quiet cove. Tap Sound on to start the optional original Sound-generated shore ambience. Tap Mute for silence.
