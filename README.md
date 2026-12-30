@@ -2,7 +2,7 @@
 
 [Surf school · Ten stages, board selection and practice notes](CURRICULUM.md)
 
-[Design outline and roadmap](DESIGN.md) · A sea otter named Otter, an orange longboard and a quiet cove. Tap Sound on to start the optional original Sound-generated shore ambience. Tap Mute for silence.
+[Development roadmap](ROADMAP.md) · [Agent instructions](AGENTS.md) · [Game design](DESIGN.md) · A sea otter named Otter, an orange longboard and a quiet cove. Tap Sound on to start the optional original Sound-generated shore ambience. Tap Mute for silence.
 
 Open docs/index.html offline. For Pages use main and /docs where available.
 
