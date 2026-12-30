@@ -1,5 +1,7 @@
 # Lineup · Game direction and development roadmap
 
+[Technical research and prototype decisions](RESEARCH.md) · Source review complete. The experiments and human playtest are still pending.
+
 **Status: proposed direction for review. No implementation has started under this plan.** Baseline: v0.4 at b2b7146. This file sets priorities. [Design](DESIGN.md) describes the experience, [Curriculum](CURRICULUM.md) covers surf knowledge, and [Agents](AGENTS.md) defines engineering handoffs. The [README](README.md) describes what players can use today.
 
 ## The experience to build
